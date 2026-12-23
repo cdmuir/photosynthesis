@@ -210,7 +210,7 @@ fit_PV_curve <- function(data,
       data[(length(data$inv_psi) - i):length(data$inv_psi), ]
     )
     psi_fit[[i - 2]]$Rsq <- summary(psi_fit[[i - 2]])$r.squared
-    psi_fit[[i - 2]]$Obs_cut <- i
+    psi_fit[[i - 2]]$Obs_cut <- length(data$inv_psi) - i
     Rsq[i - 2] <- summary(psi_fit[[i - 2]])$r.squared
   }
   # Find best model based on r-squared
